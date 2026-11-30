@@ -1,0 +1,1393 @@
+@font-face {
+    font-family: "Manjari";
+    src: url("fonts/Manjari-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Manjari";
+    src: url("fonts/Manjari-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+/* Thiruvelicham — consolidated styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Noto Sans Malayalam", "Nirmala UI", sans-serif;
+    min-height: 100vh;
+    background: radial-gradient(
+        ellipse at top,
+        #24583c,
+        #102e23 55%,
+        #061a12
+    );
+    color: #fff5dc;
+    text-align: center;
+    width: 100%;
+    padding: clamp(12px, 4vw, 24px);
+}
+
+header {
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 25px 15px;
+}
+
+h1 {
+    font-size: clamp(32px, 8vw, 52px);
+    color: #ffda78;
+    text-shadow: 0 0 10px #d4a437,
+        0 0 25px #b88725;
+    margin-bottom: 20px;
+}
+
+header p {
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 10px;
+}
+
+main {
+    max-width: 500px;
+    margin: auto;
+}
+
+h2 {
+    color: #ffdf8a;
+    font-size: 23px;
+    margin: 20px 0;
+}
+
+#calendar {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    width: 100%;
+    max-width: min(450px, 54dvh);
+    margin: auto;
+    gap: 7px;
+}
+
+.day {
+    aspect-ratio: 1;
+    border: 1px solid #d9b45b;
+    background: rgba(29, 105, 64, 0.85);
+    color: #fff4d0;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    box-shadow: 0 3px 10px #0004;
+    transition: transform 0.2s;
+    min-width: 0;
+    font-size: clamp(16px, 5vw, 23px);
+    border-radius: 10px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2px;
+    gap: 1px;
+}
+
+.day:nth-child(even) {
+    background: rgba(160, 30, 45, 0.85);
+}
+
+.day:not(:disabled):active {
+    transform: scale(0.95);
+}
+
+.day.locked {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.day.completed {
+    color: #ffdf65;
+    text-shadow: 0 0 15px gold;
+    justify-content: center;
+    align-items: center;
+}
+
+#daily-prayer {
+    border-radius: 15px;
+    background: rgba(0, 0, 0, 0.25);
+    color: #fff5dc;
+    margin: 5px auto 12px;
+    padding: 10px;
+    font-size: clamp(14px, 3.8vw, 18px);
+    line-height: 1.7;
+    border: 1px solid #d9b45b55;
+}
+
+#daily-prayer:empty {
+    display: none;
+}
+
+.snowflake {
+    position: fixed;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    z-index: 10;
+    animation: snowfall linear infinite;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+#profile-setup {
+    border: 1px solid #d9b45b;
+    border-radius: 25px;
+    background: rgba(0, 0, 0, 0.25);
+    box-shadow: 0 0 30px #d9b45b33;
+    width: 100%;
+    max-width: 480px;
+    padding: clamp(15px, 5vw, 30px);
+    margin: 10vh auto;
+}
+
+#profile-setup p {
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+#profile-name {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #d9b45b;
+    border-radius: 12px;
+    background: #fff9e8;
+    color: #173d2d;
+    font-family: inherit;
+    font-size: 17px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.gold-button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(
+        135deg,
+        #fff0ae,
+        #d4a43c,
+        #ffe19a
+    );
+    color: #173d2d;
+    border: none;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.profile-bar {
+    max-width: 600px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    justify-content: flex-start;
+    padding-left: 5px;
+}
+
+#profile-select,
+#add-profile {
+    background: #153e2c;
+    color: #ffdf8a;
+    border: 1px solid #d9b45b;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+#profile-select {
+    max-width: 180px;
+}
+
+#add-profile {
+    font-size: 20px;
+}
+
+#profile-setup h1 {
+    font-size: clamp(22px, 7vw, 40px);
+    line-height: 1.6;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+header h1 {
+    font-size: clamp(26px, 8vw, 52px);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+input, button, select {
+    max-width: 100%;
+}
+
+#prayer-page,
+#gift-page {
+    max-width: 500px;
+    width: 100%;
+    margin: auto;
+}
+
+.back-button {
+    display: block;
+    background: transparent;
+    color: #ffdf8a;
+    border: 1px solid #d9b45b;
+    border-radius: 10px;
+    padding: 10px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+#prayer-date {
+    font-size: 17px;
+}
+
+#prayer-text {
+    font-size: clamp(19px, 5vw, 25px);
+    line-height: 1.9;
+    color: #fff0bd;
+    margin: 20px 0;
+}
+
+.rose-circle {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    aspect-ratio: 1;
+    margin: 25px auto;
+}
+
+.jesus-portrait {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 0;
+    overflow: visible;
+    background: none;
+    isolation: isolate;
+    width: 65%;
+    height: 75%;
+}
+
+#infant-jesus {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 12px #ffda7877);
+}
+
+.rose {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    background: transparent;
+    border: none;
+    font-size: clamp(28px, 9vw, 50px);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: none;
+    width: 14%;
+    height: 14%;
+    padding: 0;
+    z-index: 3;
+    opacity: 0.35;
+    filter: grayscale(85%);
+    overflow: visible;
+}
+
+.rose.offered {
+    opacity: 1;
+    filter: none;
+    transition: none;
+}
+
+.prayer-instruction {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #e8d9b3;
+    margin: 20px 0;
+}
+
+#gift-page {
+    padding: 25px 10px;
+    margin-top: 8vh;
+}
+
+#gift-page h1 {
+    font-size: clamp(22px, 6vw, 35px);
+    line-height: 1.8;
+}
+
+.gift-symbol {
+    font-size: 90px;
+    margin: 30px 0;
+}
+
+#gift-continue {
+    margin-top: 25px;
+}
+
+#home-page {
+    width: 100%;
+    max-width: 500px;
+    margin: auto;
+    min-height: calc(100dvh - 32px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#home-page header {
+    margin: 5px auto;
+    padding: 5px;
+}
+
+#home-page h1 {
+    font-size: clamp(26px, 7vw, 42px);
+    line-height: 1.5;
+    margin-bottom: 0;
+}
+
+#home-page main {
+    width: 100%;
+    margin: 0 auto;
+}
+
+#home-page h2 {
+    font-size: 20px;
+    margin: 8px 0 12px;
+}
+
+.cancel-profile-button {
+    display: block;
+    width: 100%;
+    margin-top: 15px;
+    padding: 10px;
+    background: transparent;
+    color: #ffdf8a;
+    border: 1px solid #d9b45b;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.weekday-label {
+    font-family: inherit;
+    color: #fff0c4;
+    font-size: 8px;
+    font-weight: normal;
+    line-height: 1.2;
+    opacity: 0.85;
+    text-shadow: none;
+}
+
+.date-label {
+    line-height: 1.2;
+    font-weight: bold;
+    font-size: clamp(20px, 5.5vw, 28px);
+}
+
+.day.locked .date-label {
+    font-size: clamp(12px, 3.5vw, 17px);
+}
+
+.day.completed .date-label {
+    font-size: clamp(28px, 8vw, 42px);
+    color: #ffdf65;
+    text-shadow: 0 0 8px gold,
+        0 0 15px gold;
+    line-height: 1;
+}
+
+.day.completed .weekday-label {
+    display: none;
+}
+
+.jesus-portrait::before {
+    content: "";
+    position: absolute;
+    inset: -15%;
+    z-index: -1;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(255, 225, 130, 0.95) 0%,
+        rgba(255, 195, 45, 0.65) 25%,
+        rgba(255, 190, 30, 0.25) 50%,
+        transparent 72%
+    );
+    pointer-events: none;
+    opacity: 0.9;
+}
+
+.rose-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.rose-circle::before {
+    content: "";
+    position: absolute;
+    inset: 6%;
+    border: 2px solid #ffda78;
+    border-radius: 50%;
+    box-shadow: 0 0 8px gold,
+        0 0 18px #ffb70088,
+        inset 0 0 12px #ffda7866;
+    pointer-events: none;
+}
+
+@keyframes snowfall {
+    from {
+        transform: translateY(-20px);
+    }
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .snowflake {
+        display: none;
+    }
+
+    .day {
+        transition: none;
+    }
+}
+
+@media (max-width: 380px) {
+    #profile-setup h1 {
+        font-size: 24px;
+    }
+
+    #profile-setup {
+        padding: 15px;
+    }
+
+    .weekday-label {
+        font-size: 7px;
+    }
+}
+
+@media (max-height: 700px) {
+    #home-page h1 {
+        font-size: 28px;
+    }
+
+    #home-page h2 {
+        font-size: 17px;
+        margin: 5px 0 8px;
+    }
+
+    #calendar {
+        gap: 5px;
+        max-width: min(100%, 49dvh);
+    }
+
+    #daily-prayer {
+        margin-top: 8px;
+        font-size: 13px;
+        padding: 7px;
+        margin: 3px auto 8px;
+    }
+}
+
+/* Seamless Nativity header */
+
+#nativity-header {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    height: clamp(200px, 30dvh, 290px);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    margin: 0 auto;
+}
+
+/* Blend Nativity into the page */
+
+#nativity-preview {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        black 18%,
+        black 65%,
+        transparent 100%
+    );
+}
+
+#nativity-preview #nativity-base {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Main golden heading */
+
+#nativity-header header {
+    margin: 0 auto;
+    padding: 8px 0;
+}
+
+#nativity-header h1 {
+    text-shadow:
+        0 2px 6px black,
+        0 0 12px #d4a437;
+}
+
+/* December heading */
+
+#nativity-header h2 {
+    font-size: 20px;
+    color: #ffdf8a;
+    margin: 0 0 6px;
+    text-shadow: 0 2px 5px black;
+}
+
+/* Seamless calendar placement */
+
+#calendar {
+    max-width: min(400px, 43dvh);
+    gap: 5px;
+    margin: 0 auto;
+}
+
+#home-page {
+    min-height: auto;
+}
+/* Snowfall only on the home page */
+
+body:has(#home-page[hidden]) .snowflake {
+    display: none !important;
+}
+
+/* Lightweight emoji roses */
+
+.rose {
+    font-size: clamp(28px, 9vw, 48px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    background: transparent;
+    border: none;
+    opacity: 0.35;
+    filter: grayscale(100%);
+    animation: none;
+    transition: none;
+}
+
+.rose.offered {
+    opacity: 1;
+    filter: none;
+    animation: none;
+}
+
+/* Personal rose offerings */
+
+#rose-offering-summary {
+    text-align: center;
+    margin: 12px auto;
+    color: #ffdf8a;
+}
+
+#rose-offering-summary p {
+    font-size: 14px;
+}
+
+#rose-count {
+    font-size: 28px;
+    font-weight: bold;
+    margin: 6px 0 12px;
+    color: #ffdf8a;
+}
+
+#more-roses {
+    font-size: 14px;
+    padding: 10px 16px;
+    max-width: 100%;
+    margin: 8px auto;
+}
+
+/* Compact Infant Jesus prayer page */
+
+#prayer-page {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+#prayer-date {
+    font-size: 18px;
+    margin: 5px 0;
+}
+
+#prayer-text {
+    font-size: clamp(16px, 4.5vw, 21px);
+    line-height: 1.5;
+    margin: 5px 0;
+}
+
+#prayer-page .back-button {
+    margin-bottom: 5px;
+    padding: 6px 12px;
+}
+
+#prayer-page .rose-circle {
+    width: min(90%, 43dvh, 380px);
+    margin: 10px auto;
+}
+
+.prayer-instruction {
+    font-size: 12px;
+    line-height: 1.4;
+    margin: 5px 0;
+}
+
+#rose-offering-summary {
+    margin: 6px auto;
+}
+
+#rose-offering-summary p {
+    font-size: 12px;
+}
+
+#rose-count {
+    font-size: 23px;
+    margin: 3px 0;
+}
+
+#more-roses {
+    font-size: 13px;
+    padding: 8px 12px;
+    margin: 5px auto;
+}
+
+/* Growing Nativity gift layers */
+
+#nativity-preview {
+    container-type: size;
+}
+
+#nativity-preview .nativity-gift {
+    position: absolute;
+    display: block;
+    height: auto;
+    max-width: none;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+/* Day 1 - Manger decoration */
+
+#gift-day-01 {
+    position: absolute;
+
+    width: max(20.8333cqw, 31.25cqh);
+    height: auto;
+
+    left: calc(
+        50% - max(9.6354cqw, 14.4531cqh)
+    );
+
+    top: calc(
+        50% + max(8.0078cqw, 12.0117cqh)
+    );
+
+    object-fit: contain;
+    object-position: center;
+    margin: 0;
+    padding: 0;
+}
+/* Day 2 - Candle */
+
+#gift-day-02 {
+    width: max(5.2cqw, 7.8cqh);
+
+    left: calc(
+        50% + max(10.2cqw, 15.3cqh)
+    );
+
+    top: calc(
+        50% + max(10.5cqw, 15.75cqh)
+    );
+}
+
+/* Day 3 - Christmas wreath */
+
+#gift-day-03 {
+    width: max(9cqw, 13.5cqh);
+
+    left: calc(
+        50% - max(4.5cqw, 6.75cqh)
+    );
+
+    top: calc(
+        50% - max(20cqw, 30cqh)
+    );
+}
+
+/* Day 4 - Christmas tree */
+
+#nativity-preview #gift-day-04 {
+    width: max(40cqw, 54cqh);
+    height: max(56cqw, 84cqh);
+
+    left: calc(
+        50% - max(55cqw, 75cqh)
+    );
+
+    top: calc(
+        50% - max(24cqw, 36cqh)
+    );
+
+    object-fit: fill;
+}
+#gift-day-05 {
+    width: max(55cqw, 82.5cqh);
+
+    left: calc(
+        50% - max(27.5cqw, 41.25cqh)
+    );
+
+    top: calc(
+        50% - max(25cqw, 37.5cqh)
+    );
+}
+
+
+/* Day 8 - Hanging silver stars */
+
+#nativity-preview #gift-day-08 {
+    width: max(52cqw, 78cqh);
+    left: calc(50% - max(26cqw, 39cqh));
+    top: calc(50% - max(17cqw, 25.5cqh));
+}
+
+/* Day 9 - Balloons */
+
+#nativity-preview #gift-day-09 {
+    width: max(12cqw, 18cqh);
+    left: calc(50% + max(37cqw, 55.5cqh));
+    top: calc(50% - max(15cqw, 22.5cqh));
+}
+#nativity-preview #gift-day-06,
+#nativity-preview #gift-day-07,
+#nativity-preview #gift-day-10 {
+    width: max(40cqw, 54cqh);
+    height: max(56cqw, 84cqh);
+
+    left: calc(
+        50% - max(55cqw, 75cqh)
+    );
+
+    top: calc(
+        50% - max(24cqw, 36cqh)
+    );
+
+    object-fit: fill;
+}
+/* Day 11 and Day 14 - Tree ornaments */
+
+#nativity-preview #gift-day-11,
+#nativity-preview #gift-day-14 {
+    width: max(40cqw, 54cqh);
+    height: max(56cqw, 84cqh);
+    left: calc(50% - max(55cqw, 75cqh));
+    top: calc(50% - max(24cqw, 36cqh));
+    object-fit: fill;
+}
+
+/* Day 12 - Gift boxes */
+
+#nativity-preview #gift-day-12 {
+    width: max(19cqw, 28.5cqh);
+    left: calc(50% - max(48cqw, 72cqh));
+    top: calc(50% + max(14cqw, 21cqh));
+}
+
+/* Day 13 - Silver ribbons */
+
+#nativity-preview #gift-day-13 {
+    width: max(58cqw, 87cqh);
+
+    left: calc(50% - max(29cqw, 43.5cqh));
+
+    top: calc(50% - max(16cqw, 24cqh));
+}
+
+/* Day 15 - Soft blanket */
+
+#nativity-preview #gift-day-15 {
+    width: max(16cqw, 24cqh);
+
+    left: calc(50% - max(7cqw, 10.5cqh));
+    top: calc(50% + max(5cqw, 7.5cqh));
+}
+/* Day 16 - Golden containers */
+
+#nativity-preview #gift-day-16 {
+    width: max(20cqw, 15cqh);
+
+    left: calc(50% - max(8cqw, 4.5cqh));
+
+    top: calc(50% + max(5cqw, 18cqh));
+}
+
+#nativity-preview #gift-day-17 {
+    width: max(5cqw, 7.5cqh);
+    height: max(2.5cqw, 3.75cqh);
+
+    left: calc(50% - max(1cqw, 1.5cqh));
+    top: calc(50% + max(6cqw, 12cqh));
+
+    object-fit: fill;
+
+    filter: brightness(0.7) contrast(1.4)
+            drop-shadow(0 1px 1px #513000);
+}
+
+/* Day 18 - Baby socks */
+
+#nativity-preview #gift-day-18 {
+    width: max(5cqw, 7.5cqh);
+    left: calc(50% - max(6cqw, 9cqh));
+    top: calc(50% + max(4cqw, 6cqh));
+}
+
+/* Day 19 - Baby mittens */
+
+#nativity-preview #gift-day-19 {
+    width: max(4cqw, 6cqh);
+    left: calc(50% + max(4cqw, 6cqh));
+    top: calc(50% + max(5cqw, 7.5cqh));
+}
+
+/* Day 20 - Baby garment */
+
+#nativity-preview #gift-day-20 {
+    width: max(1cqw, 10.5cqh);
+
+    left: calc(50% - max(1cqw, 1.5cqh));
+
+    top: calc(50% + max(3cqw, 3cqh));
+}
+/* Day 21 - Golden flowers */
+
+#nativity-preview #gift-day-21 {
+    width: 50%;
+    height: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+}
+
+/* Day 22 - Basket and pillow */
+
+#nativity-preview #gift-day-22 {
+    width: max(13cqw, 18cqh);
+
+    left: calc(50% - max(15cqw, 31.5cqh));
+    top: calc(50% + max(12cqw, 13.5cqh));
+}
+
+/* Day 23 - Folded blanket */
+
+#nativity-preview #gift-day-23 {
+    width: max(10cqw, 10.5cqh);
+
+    left: calc(50% - max(15cqw, 22.5cqh));
+    top: calc(50% + max(13cqw, 19.5cqh));
+}
+
+/* Day 24 - Golden crown */
+
+#nativity-preview #gift-day-24 {
+    width: max(2cqw, 9cqh);
+
+    left: calc(50% + max(4cqw, 4.5cqh));
+    top: calc(50% + max(0cqw, 3cqh));
+}
+/* Final Christmas celebration */
+
+#christmas-celebration {
+    width: 100%;
+    margin: 10px auto;
+    text-align: center;
+}
+
+#home-page #christmas-name {
+    font-size: clamp(24px, 7vw, 36px);
+    color: #ffdf8a;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+    text-shadow: 0 0 12px #d4a437;
+}
+
+
+
+#christmas-picture {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 15px;
+    border: 1px solid #d9b45b;
+    box-shadow: 0 0 20px #d9b45344;
+}
+
+
+
+
+
+#christmas-rose-total {
+    font-size: clamp(32px, 9vw, 48px);
+    font-weight: bold;
+    color: #b51424;
+    margin: 5px 0;
+}
+
+#christmas-back {
+    width: auto;
+    font-size: 13px;
+    padding: 8px 18px;
+    margin: 5px auto;
+}
+/* Personalized Christmas card */
+
+#christmas-card {
+    position: relative;
+    width: 100%;
+    container-type: inline-size;
+}
+
+#christmas-card #christmas-picture {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: none;
+    border-radius: 12px;
+    box-shadow: none;
+}
+
+#christmas-card #christmas-name {
+    position: absolute;
+    top: 4.8%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 48%;
+    margin: 0;
+
+    font-size: 6cqw;
+    line-height: 1.2;
+    color: #ffdf8a;
+    text-shadow: 1px 2px 3px #650000;
+    text-align: center;
+}
+
+#christmas-card #christmas-rose-total {
+    position: absolute;
+    top: 83.2%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    margin: 0;
+    width: 27%;
+
+    font-size: 11cqw;
+    line-height: 1;
+    font-weight: bold;
+    color: #b50000;
+    text-align: center;
+}
+/* Daily gift image */
+
+#gift-page .gift-image {
+    display: block;
+    width: 90%;
+    max-width: 320px;
+    height: clamp(220px, 36dvh, 320px);
+    object-fit: contain;
+    box-sizing: border-box;
+    padding: 10px;
+    margin: 10px auto;
+
+    background: radial-gradient(
+        ellipse at center,
+        rgba(255, 215, 100, 0.55) 0%,
+        rgba(255, 215, 100, 0.20) 40%,
+        transparent 75%
+    );
+
+    border-radius: 20px;
+
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+}
+/* Rose offering instruction */
+
+#prayer-page .rose-instruction,
+#prayer-page #rose-instruction {
+    font-size: 15px;
+    font-weight: 400;
+    color: #ffdf8a;
+    line-height: 1.5;
+    text-align: center;
+    margin: 8px auto;
+    background: transparent;
+}
+/* Highlight the next rose to be offered */
+
+#roses .rose.next-rose {
+    opacity: 1;
+    filter: none;
+    outline: 2px solid #ffdf8a;
+    outline-offset: 3px;
+    border-radius: 50%;
+    background: rgba(255, 215, 100, 0.15);
+    box-shadow: 0 0 8px rgba(255, 215, 100, 0.5);
+    cursor: pointer;
+}
+/* Antique gold background for Sukrutha Japam */
+
+#prayer-page #prayer-text {
+    background: #dfbd70 !important;
+    color: #642020 !important;
+    text-shadow: none !important;
+    border: 1px solid #e8c978;
+    border-radius: 12px;
+    padding: 10px 12px;
+    width: 100%;
+    box-sizing: border-box;
+    font-size: clamp(18px, 5vw, 21px);
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: center;
+    margin: 8px auto;
+}
+/* Calendar page - daily Sukrutha Japam */
+
+#home-page #daily-prayer {
+    background: #dfbd70 !important;
+    color: #642020 !important;
+    border: 1px solid #e8c978;
+    border-radius: 12px;
+    padding: 12px 15px;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 12px auto;
+    text-align: center;
+}
+
+#home-page #daily-prayer h2,
+#home-page #daily-prayer h3,
+#home-page #daily-prayer p {
+    color: #642020 !important;
+    text-shadow: none !important;
+    line-height: 1.5;
+}
+/* Bold Sukrutha Japam on calendar page */
+
+#home-page #daily-prayer p {
+    font-weight: 700 !important;
+    font-size: 18px;
+    line-height: 1.5;
+}
+/* Bold daily prayer text */
+
+#home-page #daily-prayer,
+#home-page #daily-prayer p,
+#home-page #daily-prayer div,
+#home-page #daily-prayer span {
+    font-weight: 700 !important;
+}
+/* Traditional Malayalam prayer lettering */
+
+#daily-prayer,
+#daily-prayer *,
+#prayer-text {
+    font-family: "Manjari", sans-serif !important;
+}
+/* Increase Malayalam prayer font size */
+
+#home-page #daily-prayer,
+#home-page #daily-prayer * {
+    font-size: 21px !important;
+    line-height: 1.5;
+}
+
+#prayer-page #prayer-text {
+    font-size: clamp(21px, 5.8vw, 24px) !important;
+    line-height: 1.5;
+}
+/* Prayer audio buttons */
+
+.prayer-audio-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.prayer-audio-wrapper .prayer-audio-button {
+    position: absolute;
+    top: 12px;
+    right: 10px;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    margin: 0;
+    border: 1px solid #ffdf8a;
+    border-radius: 50%;
+    background: #642020;
+    color: #ffdf8a;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: none;
+}
+
+#home-page #daily-prayer,
+#prayer-page #prayer-text {
+    padding-right: 48px;
+}
+
+#daily-prayer[hidden] + .prayer-audio-button {
+    display: none !important;
+}
+/* Small English navigation subtitles */
+
+.english-subtitle {
+    display: block;
+    font-family: Arial, sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 400 !important;
+    line-height: 1.3;
+    margin-top: 3px;
+    color: inherit;
+}
+/* Golden falling stars on Christmas page */
+
+body:has(#christmas-celebration:not([hidden])) .snowflake {
+    color: transparent !important;
+    text-shadow: none !important;
+}
+
+body:has(#christmas-celebration:not([hidden])) .snowflake::before {
+    content: "✦";
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: #ffdf80;
+    font-size: 0.65em;
+    text-shadow:
+        0 0 4px #fff5c2,
+        0 0 8px #ffd700,
+        0 0 12px #ffb700;
+    pointer-events: none;
+}
+/* Christmas background music icon */
+
+#christmas-music-button {
+    position: static;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: none;
+}
+
+.christmas-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    margin-top: 8px;
+}
+/* Responsive Christmas celebration layout */
+#home-page:has(#christmas-celebration:not([hidden])) {
+    width: 100%; max-width: 720px;
+    min-height: calc(100dvh - 48px);
+    display: flex; flex-direction: column;
+    justify-content: flex-start; box-sizing: border-box;
+}
+#christmas-celebration:not([hidden]) { width: 100%; margin: auto 0; }
+#christmas-card { max-width: min(680px, calc((100dvh - 180px) * 0.8)); margin: 0 auto; }
+#christmas-card #christmas-picture { object-fit: contain; }
+.christmas-controls { margin-bottom: 8px; }
+.christmas-controls #christmas-back { margin: 0; flex: 0 0 auto; }
+.christmas-controls #christmas-music-button { flex: 0 0 44px; }
+/* Christmas plaque Malayalam lettering */
+
+#christmas-plaque-top,
+#christmas-plaque-bottom {
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 85%;
+    margin: 0;
+    padding: 0;
+    font-family: "Manjari", sans-serif !important;
+    font-weight: 700;
+    font-size: 4.2cqw;
+    line-height: 1.2;
+    color: #8b1616;
+    text-align: center;
+    text-shadow: none;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+#christmas-plaque-top {
+    top: 76.2%;
+}
+
+#christmas-plaque-bottom {
+    top: 89.4%;
+}
+/* Installation button spacing */
+#install-app-button {
+    display: block;
+    width: 100%;
+    margin: 12px auto 0;
+    box-sizing: border-box;
+}
+
+#install-app-button[hidden] {
+    display: none !important;
+}
+/* Installation download symbol */
+#install-app-button {
+    display: block;
+}
+
+.install-button-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.install-button-label svg {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+}
+/* Compact profile setup on short mobile screens */
+@media (max-width: 400px) and (max-height: 700px) {
+    #profile-setup {
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+
+    #profile-setup h1 {
+        margin-top: 5px;
+        margin-bottom: 8px;
+    }
+
+    #profile-setup p {
+        margin-top: 6px;
+        margin-bottom: 6px;
+    }
+
+    #install-app-button {
+        margin-top: 8px;
+    }
+
+    #cancel-profile {
+        margin-top: 8px;
+    }
+}
+/* Final Christmas celebration screen only */
+
+#home-page:has(#christmas-celebration:not([hidden])) {
+    min-height: calc(100dvh - 32px);
+    justify-content: flex-start;
+    margin-top: 0;
+    padding-top: 0;
+}
+
+#home-page:has(#christmas-celebration:not([hidden])) .profile-bar {
+    margin-top: 0;
+    margin-bottom: 6px;
+}
+
+#christmas-celebration:not([hidden]) {
+    margin: auto 0;
+    width: 100%;
+}
+
+#christmas-card {
+    width: 100%;
+    max-width: min(720px, calc((100dvh - 125px) * 0.8));
+    margin: 0 auto;
+}
+
+#christmas-celebration .christmas-controls {
+    margin-top: 6px;
+    margin-bottom: 0;
+}
+/* Maximum Christmas picture size */
+body:has(#christmas-celebration:not([hidden])) {
+    padding: 6px;
+}
+
+#home-page:has(#christmas-celebration:not([hidden])) {
+    width: 100%;
+    max-width: 850px;
+    min-height: calc(100dvh - 12px);
+}
+
+#christmas-celebration:not([hidden]) {
+    width: 100%;
+    margin: auto 0;
+}
+
+#christmas-card {
+    width: 100%;
+    max-width: min(800px, calc((100dvh - 110px) * 0.8));
+}
+
+#christmas-card #christmas-picture {
+    width: 100%;
+    height: auto;
+}

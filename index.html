@@ -1,0 +1,353 @@
+
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#123d2d">
+
+    <title>തിരുവെളിച്ചം</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="manifest" href="manifest.json">
+
+    <meta name="theme-color" content="#092d23">
+
+    <link rel="apple-touch-icon" href="icons/icon-180.png">
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <meta name="apple-mobile-web-app-title" content="തിരുവെളിച്ചം">
+    <link rel="icon" type="image/png" href="icons/icon-192.png">
+    <meta name="mobile-web-app-capable" content="yes">
+
+</head>
+
+<body>
+
+    <div id="profile-setup" hidden>
+    <h1>തിരുവെളിച്ചം</h1>
+
+    <p>ഉണ്ണീശോയെ വരവേൽക്കാൻ ഒരുങ്ങാം</p>
+
+    <p>
+        ആ വെളിച്ചം ഇരുളിൽ പ്രകാശിക്കുന്നു;
+        അതിനെ കീഴടക്കാൻ ഇരുളിനു കഴിഞ്ഞില്ല.
+    </p>
+
+    <p>യോഹന്നാൻ 1:5</p>
+
+    <form id="profile-form">
+        <input
+            type="text"
+            id="profile-name"
+            placeholder="നിങ്ങളുടെ പേര് / First name"
+            aria-label="നിങ്ങളുടെ പേര് / First name"
+            maxlength="40"
+            required
+        >
+
+        <button type="submit" class="gold-button">
+            യാത്ര ആരംഭിക്കാം
+            <span class="english-subtitle">
+                Begin your journey
+            </span>
+        </button>
+    </form>
+    <button id="install-app-button" type="button" class="gold-button">
+        <span class="install-button-label">
+            <svg width="24" height="24" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12"/>
+                <path d="m7 10 5 5 5-5"/>
+                <path d="M5 15v5h14v-5"/>
+            </svg>
+            ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യാം
+        </span>
+        <span class="english-subtitle">Install App</span>
+    </button>
+
+    <button id="cancel-profile"
+            class="cancel-profile-button"
+            type="button"
+            hidden>
+        ← പ്രധാന പേജിലേക്ക്
+        <span class="english-subtitle">
+            Back to main page
+        </span>
+    </button>
+
+</div>
+    <div id="home-page" hidden>
+
+        <div class="profile-bar">
+            <select id="profile-select"
+                    aria-label="പേര് തിരഞ്ഞെടുക്കുക">
+            </select>
+
+            <button id="add-profile"
+                    aria-label="പുതിയ പേര് ചേർക്കുക">
+                +
+            </button>
+        </div>
+        <section id="christmas-celebration" hidden>
+
+            <div id="christmas-card">
+                <audio id="christmas-music"
+                src="audio/christmas-music.mp3"
+                loop
+                preload="none">
+                </audio>
+
+             
+                <img id="christmas-picture"
+                    src="images/nativity/christmas-card.webp"
+                    alt="ഉണ്ണീശോയുടെ തിരുപ്പിറവി">
+
+                <h2 id="christmas-name"></h2>
+
+                <div id="christmas-rose-total"></div>
+                <div id="christmas-plaque-top">
+                    എന്റെ ഉണ്ണീശോയ്ക്ക് സ്നേഹപൂർവ്വം
+                </div>
+
+                <div id="christmas-plaque-bottom">
+                    റോസാപ്പൂക്കൾ സമർപ്പിക്കുന്നു
+                </div>
+
+            </div>
+
+            <div class="christmas-controls">
+
+                <button id="christmas-back" class="gold-button">
+                    കലണ്ടർ കാണാം
+                    <span class="english-subtitle">
+                        View calendar
+                    </span>
+                </button>
+
+                <button id="christmas-music-button"
+                        type="button"
+                        aria-label="Play or pause Christmas music">
+                    🔇
+                </button>
+
+            </div>
+
+        </section>
+
+        <div id="nativity-header">
+
+            <div id="nativity-preview">
+
+                <img
+                    id="nativity-base"
+                    src="images/nativity/nativity-base.webp"
+                    alt="പുൽക്കൂട്"
+                >
+
+                <img
+                    id="gift-day-01"
+                    class="nativity-gift"
+                    src="images/nativity/gifts/day-01.webp"
+                    alt=""
+                    hidden
+                >
+
+                <img
+                    id="gift-day-02"
+                    class="nativity-gift"
+                    src="images/nativity/gifts/day-02.webp"
+                    alt=""
+                    hidden
+                >
+
+                <img
+                    id="gift-day-03"
+                    class="nativity-gift"
+                    src="images/nativity/gifts/day-03.webp"
+                    alt=""
+                    hidden
+                >
+
+                <img
+                    id="gift-day-04"
+                    class="nativity-gift"
+                    src="images/nativity/gifts/day-04.webp"
+                    alt=""
+                    hidden
+                >
+
+                <img
+                    id="gift-day-05"
+                    class="nativity-gift"
+                    src="images/nativity/gifts/day-05.webp"
+                    alt=""
+                    hidden
+                >
+                <img id="gift-day-06" class="nativity-gift"
+                    src="images/nativity/gifts/day-06.webp" alt="" hidden>
+
+                <img id="gift-day-07" class="nativity-gift"
+                    src="images/nativity/gifts/day-07.webp" alt="" hidden>
+
+                <img id="gift-day-08" class="nativity-gift"
+                    src="images/nativity/gifts/day-08.webp" alt="" hidden>
+
+                <img id="gift-day-09" class="nativity-gift"
+                    src="images/nativity/gifts/day-09.webp" alt="" hidden>
+
+                <img id="gift-day-10" class="nativity-gift"
+                    src="images/nativity/gifts/day-10.webp" alt="" hidden>
+                <img id="gift-day-11" class="nativity-gift"
+                    src="images/nativity/gifts/day-11.webp" alt="" hidden>
+
+                <img id="gift-day-12" class="nativity-gift"
+                    src="images/nativity/gifts/day-12.webp" alt="" hidden>
+
+                <img id="gift-day-13" class="nativity-gift"
+                    src="images/nativity/gifts/day-13.webp" alt="" hidden>
+
+                <img id="gift-day-14" class="nativity-gift"
+                    src="images/nativity/gifts/day-14.webp" alt="" hidden>
+
+                <img id="gift-day-15" class="nativity-gift"
+                    src="images/nativity/gifts/day-15.webp" alt="" hidden>
+                <img id="gift-day-16" class="nativity-gift"
+                    src="images/nativity/gifts/day-16.webp" alt="" hidden>
+
+                <img id="gift-day-17" class="nativity-gift"
+                    src="images/nativity/gifts/day-17.webp" alt="" hidden>
+
+                <img id="gift-day-18" class="nativity-gift"
+                    src="images/nativity/gifts/day-18.webp" alt="" hidden>
+
+                <img id="gift-day-19" class="nativity-gift"
+                    src="images/nativity/gifts/day-19.webp" alt="" hidden>
+
+                <img id="gift-day-20" class="nativity-gift"
+                    src="images/nativity/gifts/day-20.webp" alt="" hidden>
+                <img id="gift-day-21" class="nativity-gift"
+                    src="images/nativity/gifts/day-21.webp" alt="" hidden>
+
+                <img id="gift-day-22" class="nativity-gift"
+                    src="images/nativity/gifts/day-22.webp" alt="" hidden>
+
+                <img id="gift-day-23" class="nativity-gift"
+                    src="images/nativity/gifts/day-23.webp" alt="" hidden>
+
+                <img id="gift-day-24" class="nativity-gift"
+                    src="images/nativity/gifts/day-24.webp" alt="" hidden>
+
+            </div>
+
+            <header>
+                <h1>തിരുവെളിച്ചം</h1>
+            </header>
+
+            <h2>ഉണ്ണീശോയ്ക്കായി ഒരുങ്ങുന്ന പുൽക്കൂട്</h2>
+
+        </div>
+
+        <main>
+
+            <div id="calendar"></div>
+
+            <div class="prayer-audio-wrapper">
+
+                <div id="daily-prayer"></div>
+
+                <button id="daily-audio-button"
+                        class="prayer-audio-button"
+                        type="button"
+                        aria-label="സുകൃതജപം കേൾക്കാം">
+                    🔊
+                </button>
+
+            </div>
+
+        </main>
+
+    </div>
+
+<section id="prayer-page" hidden>
+
+    <button id="back-home" class="back-button">
+    ← പ്രധാന പേജിലേക്ക്
+    <span class="english-subtitle">Back to main page</span>
+    </button>
+
+    <h2 id="prayer-date"></h2>
+
+    <div class="prayer-audio-wrapper">
+    <h2 id="prayer-text"></h2>
+    <button id="prayer-audio-button"
+            class="prayer-audio-button"
+            type="button"
+            aria-label="സുകൃതജപം കേൾക്കാം">
+        🔊
+    </button>
+    </div>
+    <p class="prayer-instruction">
+    ഓരോ സുകൃതജപത്തിനു ശേഷവും തിളങ്ങുന്ന റോസാപ്പൂവിൽ സ്പർശിക്കുക.
+    <span class="english-subtitle">
+        After each prayer, tap the highlighted rose.
+    </span>
+    </p>
+
+    <div class="rose-circle">
+
+        <div class="jesus-portrait">
+            <img
+                id="infant-jesus"
+                loading="lazy"
+                decoding="async"
+                src="images/infant-jesus.webp"
+                alt="ഉണ്ണീശോ"
+            >
+        </div>
+
+        <div id="roses"></div>
+
+    </div>
+
+    <div id="rose-offering-summary">
+
+    <p>സമർപ്പിച്ച റോസാപ്പൂക്കൾ</p>
+
+    <div id="rose-count">🌹 0</div>
+
+    <button id="more-roses" class="gold-button" type="button" hidden>
+    കൂടുതൽ റോസാപ്പൂക്കൾ സമർപ്പിക്കാം
+    <span class="english-subtitle">Offer more roses</span>
+    </button>
+
+    </div>
+
+</section>
+
+<section id="gift-page" hidden>
+
+    <h1>സുകൃതജപം പൂർത്തിയായി!</h1>
+
+    <img id="gift-image" class="gift-image" src="" alt="">
+
+    <h2>സ്നേഹസമ്മാനം</h2>
+
+    <h2 id="gift-name"></h2>
+
+    <button id="gift-continue" class="gold-button">
+    പുൽക്കൂട്ടിൽ സമ്മാനം ചേർക്കാം
+    <span class="english-subtitle">Add your gift to the Christmas crib</span>
+    </button>
+
+</section>
+
+
+    <script src="app.js"></script>
+</body>
+</html>
